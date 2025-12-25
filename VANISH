@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>THE VOID</title>
+
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3663/3663414.png">
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/3663/3663414.png">
+
+    <style>
+        :root {
+            --neon: #bb86fc;
+            --bg: #000000;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg);
+            color: white;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* The UI Container */
+        .app-frame {
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        #void-display {
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .thought {
+            position: absolute;
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: #fff;
+            text-shadow: 0 0 15px var(--neon);
+            animation: floatAway 5s forwards cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes floatAway {
+            0% { opacity: 0; transform: translateY(20px) scale(0.8); filter: blur(10px); }
+            20% { opacity: 1; filter: blur(0px); }
+            100% { opacity: 0; transform: translateY(-150px) scale(1.2); filter: blur(20px); }
+        }
+
+        .input-area {
+            position: fixed;
+            bottom: 50px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        input {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid #333;
+            border-radius: 25px;
+            color: white;
+            padding: 15px 25px;
+            width: 80%;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        input:focus {
+            border-color: var(--neon);
+            background: rgba(187, 134, 252, 0.1);
+            box-shadow: 0 0 20px rgba(187, 134, 252, 0.2);
+        }
+
+        .hint {
+            margin-top: 15px;
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            color: #555;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-frame">
+        <div id="void-display"></div>
+    </div>
+
+    <div class="input-area">
+        <input type="text" id="whisper" placeholder="Type a secret..." autocomplete="off">
+        <div class="hint">Whispers vanish forever</div>
+    </div>
+
+    <script>
+        const input = document.getElementById('whisper');
+        const display = document.getElementById('void-display');
+
+        input.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter' && this.value.trim() !== "") {
+                const el = document.createElement('div');
+                el.className = 'thought';
+                el.innerText = this.value;
+                display.appendChild(el);
+                
+                this.value = "";
+                
+                // Remove from memory
+                setTimeout(() => el.remove(), 5000);
+            }
+        });
+
+        // Prevent accidental zooming on mobile
+        document.addEventListener('gesturestart', function(e) {
+            e.preventDefault();
+        });
+    </script>
+</body>
+</html>
